@@ -23,10 +23,7 @@ export function Contact() {
           {INTERESTS.map((c, i) => <button type="button" className={i === 0 ? 'on' : undefined} key={c}>{c}</button>)}
         </div>
         <div className="field"><textarea id="f3" rows="3" placeholder=" " /><label htmlFor="f3">Tell us about your space</label></div>
-        <div className="send-row">
-          <button className="send magnetic"><span>Send ↗</span></button>
-          <span className="body-muted" style={{ fontSize: 14 }}>No spam. Just a reply from a real designer.</span>
-        </div>
+        <button className="btn send magnetic"><span className="send-label">Send message</span> <span className="arr">→</span></button>
       </form>
     </section>
   );
@@ -45,7 +42,7 @@ export function animateContact({ $, $$, on }) {
       const a = Math.random() * Math.PI * 2, d = 80 + Math.random() * 120;
       gsap.fromTo(s, { x: cx, y: cy, scale: 0.4, opacity: 1 }, { x: cx + Math.cos(a) * d, y: cy + Math.sin(a) * d, scale: 1 + Math.random(), rotate: 180, opacity: 0, duration: 1.2 + Math.random() * 0.5, ease: 'expo.out', onComplete: () => s.remove() });
     }
-    $('span', send).textContent = 'Sent ✓';
+    $('.send-label', send).textContent = 'Sent ✓';
     gsap.fromTo(send, { scale: 0.85 }, { scale: 1, duration: 1, ease: 'elastic.out(1,.4)' });
   });
 }

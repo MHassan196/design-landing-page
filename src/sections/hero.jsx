@@ -52,7 +52,7 @@ export function heroIntro() {
     .to('.arch img', { scale: 1, duration: 2.4 }, 0.2)
     .to('.hero h1 .c', { yPercent: 0, rotate: 0, duration: 1.3, stagger: 0.022 }, 0.35)
     .to('.hero-in', { y: 0, opacity: 1, duration: 1.2, stagger: 0.1 }, 0.8)
-    .to('.nav', { y: 0, opacity: 1, duration: 1.2 }, 0.9)
+    .to('.nav', { y: 0, opacity: 1, duration: 1.2, clearProps: 'transform,opacity' }, 0.9)
     .to('.badge', { scale: 1, rotate: 0, duration: 1.4, ease: 'elastic.out(1,.6)' }, 1.1)
     .from('.mq', { xPercent: 10, opacity: 0, duration: 1.6 }, 1);
   return tl;
