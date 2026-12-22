@@ -1,15 +1,42 @@
-import React from "react";
-import { BrowserRouter as Router } from "react-router-dom";
-import Layout from "./navigation/layout";
-import "./App.css";
-import "./i18n/i18n";
+import { useEffect } from 'react';
+import { startMotion } from './motion';
+import { Preloader } from './sections/preloader';
+import { Nav } from './sections/nav';
+import { Hero } from './sections/hero';
+import { Expand } from './sections/expand';
+import { Stats } from './sections/stats';
+import { Services } from './sections/services';
+import { Studio } from './sections/studio';
+import { Brilliance } from './sections/brilliance';
+import { Process } from './sections/process';
+import { Gallery } from './sections/gallery';
+import { Testimonials } from './sections/testimonials';
+import { Contact } from './sections/contact';
+import { Footer } from './sections/footer';
 
-function App() {
+const fine = window.matchMedia('(hover: hover)').matches;
+
+export default function App() {
+  useEffect(() => startMotion(), []);
+
   return (
-      <Router>
-        <Layout />
-      </Router>
+    <>
+      <div className="grain" />
+      <div className="progress" />
+      {fine && <><div className="cur-dot" /><div className="cur-ring" /></>}
+      <Preloader />
+      <Nav />
+      <Hero />
+      <Expand />
+      <Stats />
+      <Services />
+      <Studio />
+      <Brilliance />
+      <Process />
+      <Gallery />
+      <Testimonials />
+      <Contact />
+      <Footer />
+    </>
   );
 }
-
-export default App;
